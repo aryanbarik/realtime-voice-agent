@@ -15,6 +15,13 @@ if [ ! -d /workspace/speech-venv ]; then
     -r /workspace/repo/infra/gpu/speech-requirements.txt
 fi
 
+# Kokoro's English G2P needs this spaCy pipeline. Install it into the speech
+# environment explicitly so spaCy's downloader can find the correct venv.
+if ! /workspace/speech-venv/bin/python -c 'import en_core_web_sm' 2>/dev/null; then
+  VIRTUAL_ENV=/workspace/speech-venv PATH="/workspace/speech-venv/bin:$PATH" \
+    /workspace/speech-venv/bin/python -m spacy download en_core_web_sm
+fi
+
 mkdir -p /workspace/logs
 
 vllm serve Qwen/Qwen2.5-7B-Instruct \
