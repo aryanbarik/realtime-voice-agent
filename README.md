@@ -32,6 +32,8 @@ uv run uvicorn server.app:app --port 8080
 
 Open http://localhost:8080 in Chrome and use headphones. The first startup downloads the Silero and Smart Turn models. Never commit `.env`.
 
+Open http://localhost:8080/proof to inspect saved synthetic evaluation calls, their backend responses and database grades, and final text from local session traces. This viewer is local-only and unavailable in public-demo mode; it does not record audio.
+
 ## Profiles
 
 | Profile | Description |

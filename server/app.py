@@ -17,6 +17,7 @@ from server.limits import DemoLimiter, Refused, SpendMeter, apply_demo_config, c
 from server.models import ensure_models
 from server.pipeline_batch import TurnBasedSession
 from server.pipeline import Stages, StreamingSession
+from server.proof import proof_router
 from server.stages.factory import build_asr, build_llm, build_tts, build_turn, build_vad
 from server.tools.reservations import ReservationClient
 from server.tracing import TraceWriter
@@ -44,6 +45,7 @@ async def lifespan(app: FastAPI):
 app = FastAPI(lifespan=lifespan)
 app.mount('/backend', backend)
 app.mount('/static', StaticFiles(directory=Path(__file__).resolve().parent.parent / 'client'), name='static')
+app.include_router(proof_router(Path('results'), Path(settings.va_trace_dir), settings.va_public_demo))
 
 
 @app.get('/')
