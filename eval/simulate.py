@@ -350,8 +350,8 @@ class _Call:
         if not self.history or synthetic_user and self.history[-1]["role"] != "user":
             msgs.append({"role": "user", "content": synthetic_user or "(The line is connected.)"})
         r = await self.o.openai.chat.completions.create(
-            model=CALLER_MODEL, temperature=0.4, messages=msgs, max_completion_tokens=120,
-            reasoning_effort="none",
+            model=CALLER_MODEL, messages=msgs, max_completion_tokens=300,
+            reasoning_effort="low",
         )
         return (r.choices[0].message.content or "").strip()
 
