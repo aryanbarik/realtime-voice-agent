@@ -27,7 +27,10 @@ def build_llm(cfg: PipelineConfig, settings: Settings) -> OpenAICompatLLM:
             raise RuntimeError("OPENAI_API_KEY is not set")
         client = _client(None, settings.openai_api_key)
     l = cfg.llm
-    return OpenAICompatLLM(client, l.model, l.temperature, l.max_tokens, l.extra_body)
+    extra_body = l.extra_body
+    if l.provider == "openai" and l.model == "gpt-6-luna":
+        extra_body = {"reasoning_effort": "none", **extra_body}
+    return OpenAICompatLLM(client, l.model, l.temperature, l.max_tokens, extra_body)
 
 
 def build_asr(cfg: PipelineConfig, settings: Settings):

@@ -1,0 +1,192 @@
+{
+  "label": "smoke-live-retry",
+  "profile": "v3-hosted",
+  "overrides": {},
+  "git_sha": "80ae129",
+  "started_at": "2026-12-03T18:09:05",
+  "scenarios": [
+    {
+      "scenario_id": "simple-01",
+      "end_reason": "hangup",
+      "duration_s": 37.789242147999175,
+      "caller_lines": [
+        "Hi, I\u2019d like to book a table for five on Thursday, December third at eight PM, under Mateo Fernandez.",
+        "Yes, please book it.",
+        "Thanks so much. Goodbye!"
+      ],
+      "user_finals": [
+        "Hi. I'd like to book a table for five on Thursday, December 3 at 8PM under Mateo Fernandez.",
+        "Yes. Please book it."
+      ],
+      "agent_finals": [
+        "Thanks for calling Bella Vista. How can I help you today?",
+        "One moment, I\u2019ll check availability for five on Thursday, December third at eight. I have a table available for Mateo Fernandez, for five people on Thursday, December third at eight PM. Shall I book it?",
+        "One moment, I\u2019ll book that for you. You\u2019re all set, Mateo: a table for five on Thursday, December third at eight PM is confirmed."
+      ],
+      "turns": [
+        {
+          "client_v2v_ms": 1718.7244609995105,
+          "false_cut_in": false,
+          "is_interrupt": false,
+          "client_barge_in_ms": null,
+          "agent_turn_id": 1
+        },
+        {
+          "client_v2v_ms": 1394.6119569991424,
+          "false_cut_in": false,
+          "is_interrupt": false,
+          "client_barge_in_ms": null,
+          "agent_turn_id": 2
+        },
+        {
+          "client_v2v_ms": null,
+          "false_cut_in": false,
+          "is_interrupt": false,
+          "client_barge_in_ms": null
+        }
+      ],
+      "turn_metrics": [
+        {
+          "type": "turn_metrics",
+          "turn_id": 1,
+          "profile": "v3-hosted",
+          "marks_ms": {
+            "user_speech_start": 0.0,
+            "user_speech_end": 6750.5,
+            "eot_decided": 7556.9,
+            "asr_final": 7662.6,
+            "llm_request": 7662.6,
+            "llm_first_token": 8256.5,
+            "llm_first_clause": 8316.1,
+            "tts_request": 8316.1,
+            "tts_first_audio": 8405.3,
+            "first_audio_sent": 8405.6,
+            "agent_audio_end_sent": 9820.2,
+            "turn_end": 21052.0
+          },
+          "derived": {
+            "v2v_ms": 1655.1,
+            "endpoint_wait_ms": 806.4,
+            "asr_finalize_ms": 105.7,
+            "llm_ttft_ms": 593.9,
+            "tool_ms": 1.3,
+            "llm_first_clause_ms": 653.5,
+            "tts_ttfa_ms": 89.2,
+            "send_ms": 0.4,
+            "barge_in_ms": null
+          },
+          "usage": {
+            "llm_input_tokens": 1453,
+            "llm_cached_tokens": 0,
+            "llm_output_tokens": 87,
+            "tts_chars": 198
+          },
+          "user_text": "Hi. I'd like to book a table for five on Thursday, December 3 at 8PM under Mateo Fernandez.",
+          "agent_text": "One moment, I\u2019ll check availability for five on Thursday, December third at eight. I have a table available for Mateo Fernandez, for five people on Thursday, December third at eight PM. Shall I book it?",
+          "interrupted": false
+        },
+        {
+          "type": "turn_metrics",
+          "turn_id": 2,
+          "profile": "v3-hosted",
+          "marks_ms": {
+            "user_speech_start": 0.0,
+            "user_speech_end": 1151.9,
+            "eot_decided": 1433.7,
+            "asr_final": 1541.6,
+            "llm_request": 1541.7,
+            "llm_first_token": 2005.4,
+            "llm_first_clause": 2411.3,
+            "tts_request": 2411.3,
+            "tts_first_audio": 2482.3,
+            "first_audio_sent": 2482.7,
+            "agent_audio_end_sent": 3846.4,
+            "turn_end": 9847.6
+          },
+          "derived": {
+            "v2v_ms": 1330.8,
+            "endpoint_wait_ms": 281.9,
+            "asr_finalize_ms": 107.9,
+            "llm_ttft_ms": 463.7,
+            "tool_ms": 1.8,
+            "llm_first_clause_ms": 869.7,
+            "tts_ttfa_ms": 70.9,
+            "send_ms": 0.4,
+            "barge_in_ms": null
+          },
+          "usage": {
+            "llm_input_tokens": 1741,
+            "llm_cached_tokens": 0,
+            "llm_output_tokens": 82,
+            "tts_chars": 127
+          },
+          "user_text": "Yes. Please book it.",
+          "agent_text": "One moment, I\u2019ll book that for you. You\u2019re all set, Mateo: a table for five on Thursday, December third at eight PM is confirmed.",
+          "interrupted": false
+        }
+      ],
+      "tools": [
+        {
+          "type": "tool",
+          "turn_id": 1,
+          "name": "check_availability",
+          "args": "{\"date\":\"2026-12-03\",\"time\":\"20:00\",\"party_size\":5}",
+          "result": "{\"date\":\"2026-12-03\",\"time\":\"20:00\",\"party_size\":5,\"available\":true,\"alternatives\":[]}"
+        },
+        {
+          "type": "tool",
+          "turn_id": 2,
+          "name": "book_reservation",
+          "args": "{\"name\":\"Mateo Fernandez\",\"party_size\":5,\"date\":\"2026-12-03\",\"time\":\"20:00\"}",
+          "result": "{\"reservation_id\":1,\"name\":\"Mateo Fernandez\",\"party_size\":5,\"date\":\"2026-12-03\",\"time\":\"20:00\",\"status\":\"confirmed\"}"
+        }
+      ],
+      "usage": {
+        "llm_input_tokens": 3194,
+        "llm_cached_tokens": 0,
+        "llm_output_tokens": 169,
+        "tts_chars": 382,
+        "asr_audio_s": 37.12
+      },
+      "error": null,
+      "grade": {
+        "success": true,
+        "reasons": []
+      },
+      "reservations": [
+        {
+          "reservation_id": 1,
+          "name": "Mateo Fernandez",
+          "party_size": 5,
+          "date": "2026-12-03",
+          "time": "20:00",
+          "status": "confirmed"
+        }
+      ],
+      "category": "simple",
+      "tenant": "smoke-live-retry-simple-01-a58abf"
+    }
+  ],
+  "summary": {
+    "task_success_rate": 1.0,
+    "client_v2v_p50": 1556.7,
+    "client_v2v_p95": 1702.5,
+    "server_v2v_p50": 1492.9,
+    "server_v2v_p95": 1638.9,
+    "endpoint_wait_ms_p50": 544.1,
+    "asr_finalize_ms_p50": 106.8,
+    "llm_ttft_ms_p50": 528.8,
+    "tool_ms_p50": 1.6,
+    "tts_ttfa_ms_p50": 80.1,
+    "send_ms_p50": 0.4,
+    "network_ms_p50": 63.7,
+    "barge_in_client_p50": null,
+    "barge_in_client_p95": null,
+    "barge_in_server_p50": null,
+    "false_cut_in_rate": 0.0,
+    "wer": 0.2593,
+    "name_number_error_rate": 0.0,
+    "cost_per_3min_call_usd": 0.0874,
+    "mean_call_s": 37.8
+  }
+}

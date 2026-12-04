@@ -38,7 +38,7 @@ class OpenAICompatLLM:
             messages=messages,
             tools=tools or None,
             temperature=self.temperature,
-            max_tokens=self.max_tokens,
+            max_completion_tokens=self.max_tokens,
             extra_body=self.extra_body or None,
         )
         msg = resp.choices[0].message
@@ -56,7 +56,7 @@ class OpenAICompatLLM:
             messages=messages,
             tools=tools or None,
             temperature=self.temperature,
-            max_tokens=self.max_tokens,
+            max_completion_tokens=self.max_tokens,
             stream=True,
             stream_options={"include_usage": True},
             extra_body=self.extra_body or None,
@@ -105,7 +105,7 @@ class OpenAICompatLLM:
                     {"role": "system", "content": system_prompt},
                     {"role": "user", "content": "hi"},
                 ],
-                max_tokens=1,
+                max_completion_tokens=1,
                 extra_body=self.extra_body or None,
             )
         except Exception:

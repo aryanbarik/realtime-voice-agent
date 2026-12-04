@@ -52,7 +52,9 @@ Rules:
 - Say only what you would say out loud on the phone, in one or two short sentences.
 - Use spoken numbers (say "seven thirty", "four people"), never digits or lists.
 - Answer the host's questions; do not invent details that contradict your goal.
+- Follow the goal's stated preferences exactly. If it says to accept the first suitable alternative, choose the first one the host mentions, not a later alternative you prefer.
 - If spell_name is set below, give your name and then spell it letter by letter.
+- Agreeing to a proposed booking is not a completed booking. After saying yes, wait for the host to explicitly confirm the reservation was booked before ending the call. For a cancellation, wait for explicit confirmation it was cancelled.
 - When your goal is done and confirmed, or clearly impossible, say goodbye and end that message with [HANGUP].
 """
 
@@ -348,7 +350,8 @@ class _Call:
         if not self.history or synthetic_user and self.history[-1]["role"] != "user":
             msgs.append({"role": "user", "content": synthetic_user or "(The line is connected.)"})
         r = await self.o.openai.chat.completions.create(
-            model=CALLER_MODEL, temperature=0.4, messages=msgs, max_tokens=120
+            model=CALLER_MODEL, temperature=0.4, messages=msgs, max_completion_tokens=120,
+            reasoning_effort="none",
         )
         return (r.choices[0].message.content or "").strip()
 

@@ -193,7 +193,9 @@ async def run_bot(websocket: WebSocket, tenant: str, backend: str):
     )
     llm = OpenAILLMService(
         api_key=os.environ["OPENAI_API_KEY"],
-        settings=OpenAILLMService.Settings(model=LLM_MODEL, temperature=0.3, max_tokens=300),
+        settings=OpenAILLMService.Settings(model=LLM_MODEL, temperature=0.3,
+                                           max_completion_tokens=300,
+                                           extra={"reasoning_effort": "none"}),
     )
 
     async with httpx.AsyncClient(timeout=2.0) as http:

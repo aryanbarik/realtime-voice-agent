@@ -1,0 +1,417 @@
+{
+  "label": "smoke-edge",
+  "profile": "v3-hosted",
+  "overrides": {},
+  "git_sha": "80ae129",
+  "started_at": "2026-12-03T18:10:33",
+  "scenarios": [
+    {
+      "scenario_id": "counteroffer-01",
+      "end_reason": "hangup",
+      "duration_s": 51.8090601699987,
+      "caller_lines": [
+        "Hi! I\u2019d love to book a table for five on Tuesday, December first at seven PM, under Tara Singh.",
+        "Seven thirty would be lovely, thank you!",
+        "Yes, please book it.",
+        "Thanks so much! Have a lovely evening."
+      ],
+      "user_finals": [
+        "Hi. I'd love to book a table for five on Tuesday, December 1, at 7PM under Tara Singh.",
+        "07:30 would be lovely. Thank you.",
+        "Yes,",
+        "Yes, Please book it."
+      ],
+      "agent_finals": [
+        "Thanks for calling Bella Vista. How can I help you today?",
+        "One moment, I\u2019ll check availability for five on Tuesday, December first, at seven. Seven is taken, but I can offer six thirty, seven thirty, or six. Would any of those work for you?",
+        "One moment, I\u2019ll check seven thirty for you. I have five at seven thirty on Tuesday, December first, under Tara Singh; shall I book it?",
+        "One moment, I\u2019ll book that for you. You\u2019re all set, Tara: a table for five on Tuesday, December first, at seven thirty."
+      ],
+      "turns": [
+        {
+          "client_v2v_ms": 1775.6880630004162,
+          "false_cut_in": false,
+          "is_interrupt": false,
+          "client_barge_in_ms": null,
+          "agent_turn_id": 1
+        },
+        {
+          "client_v2v_ms": 3674.1964890024974,
+          "false_cut_in": false,
+          "is_interrupt": false,
+          "client_barge_in_ms": null,
+          "agent_turn_id": 2
+        },
+        {
+          "client_v2v_ms": 1553.940304002026,
+          "false_cut_in": false,
+          "is_interrupt": false,
+          "client_barge_in_ms": null,
+          "agent_turn_id": 4
+        },
+        {
+          "client_v2v_ms": null,
+          "false_cut_in": false,
+          "is_interrupt": false,
+          "client_barge_in_ms": null
+        }
+      ],
+      "turn_metrics": [
+        {
+          "type": "turn_metrics",
+          "turn_id": 1,
+          "profile": "v3-hosted",
+          "marks_ms": {
+            "user_speech_start": 0.0,
+            "user_speech_end": 6111.3,
+            "eot_decided": 6890.6,
+            "asr_final": 6922.8,
+            "llm_request": 6922.8,
+            "llm_first_token": 7688.8,
+            "llm_first_clause": 7735.9,
+            "tts_request": 7735.9,
+            "tts_first_audio": 7824.3,
+            "first_audio_sent": 7824.7,
+            "agent_audio_end_sent": 9123.5,
+            "turn_end": 19669.3
+          },
+          "derived": {
+            "v2v_ms": 1713.4,
+            "endpoint_wait_ms": 779.3,
+            "asr_finalize_ms": 32.2,
+            "llm_ttft_ms": 765.9,
+            "tool_ms": 1.6,
+            "llm_first_clause_ms": 813.1,
+            "tts_ttfa_ms": 88.4,
+            "send_ms": 0.5,
+            "barge_in_ms": null
+          },
+          "usage": {
+            "llm_input_tokens": 1468,
+            "llm_cached_tokens": 0,
+            "llm_output_tokens": 87,
+            "tts_chars": 177
+          },
+          "user_text": "Hi. I'd love to book a table for five on Tuesday, December 1, at 7PM under Tara Singh.",
+          "agent_text": "One moment, I\u2019ll check availability for five on Tuesday, December first, at seven. Seven is taken, but I can offer six thirty, seven thirty, or six. Would any of those work for you?",
+          "interrupted": false
+        },
+        {
+          "type": "turn_metrics",
+          "turn_id": 2,
+          "profile": "v3-hosted",
+          "marks_ms": {
+            "user_speech_start": 0.0,
+            "user_speech_end": 2368.3,
+            "eot_decided": 4384.5,
+            "asr_final": 4417.1,
+            "llm_request": 4417.2,
+            "llm_first_token": 5636.2,
+            "llm_first_clause": 5886.4,
+            "tts_request": 5886.4,
+            "tts_first_audio": 5977.3,
+            "first_audio_sent": 5977.9,
+            "agent_audio_end_sent": 7161.8,
+            "turn_end": 14465.5
+          },
+          "derived": {
+            "v2v_ms": 3609.5,
+            "endpoint_wait_ms": 2016.1,
+            "asr_finalize_ms": 32.7,
+            "llm_ttft_ms": 1219.0,
+            "tool_ms": 1.7,
+            "llm_first_clause_ms": 1469.2,
+            "tts_ttfa_ms": 91.0,
+            "send_ms": 0.5,
+            "barge_in_ms": null
+          },
+          "usage": {
+            "llm_input_tokens": 1763,
+            "llm_cached_tokens": 0,
+            "llm_output_tokens": 76,
+            "tts_chars": 133
+          },
+          "user_text": "07:30 would be lovely. Thank you.",
+          "agent_text": "One moment, I\u2019ll check seven thirty for you. I have five at seven thirty on Tuesday, December first, under Tara Singh; shall I book it?",
+          "interrupted": false
+        },
+        {
+          "type": "turn_metrics",
+          "turn_id": 4,
+          "profile": "v3-hosted",
+          "marks_ms": {
+            "user_speech_start": 0.0,
+            "user_speech_end": 799.3,
+            "eot_decided": 1096.0,
+            "asr_final": 1123.6,
+            "llm_request": 1123.6,
+            "llm_first_token": 1831.9,
+            "llm_first_clause": 2140.3,
+            "tts_request": 2140.3,
+            "tts_first_audio": 2225.0,
+            "first_audio_sent": 2225.5,
+            "agent_audio_end_sent": 3263.6,
+            "turn_end": 8866.0
+          },
+          "derived": {
+            "v2v_ms": 1426.2,
+            "endpoint_wait_ms": 296.7,
+            "asr_finalize_ms": 27.6,
+            "llm_ttft_ms": 708.3,
+            "tool_ms": 36.8,
+            "llm_first_clause_ms": 1016.7,
+            "tts_ttfa_ms": 84.6,
+            "send_ms": 0.5,
+            "barge_in_ms": null
+          },
+          "usage": {
+            "llm_input_tokens": 2035,
+            "llm_cached_tokens": 0,
+            "llm_output_tokens": 81,
+            "tts_chars": 117
+          },
+          "user_text": "Yes, Please book it.",
+          "agent_text": "One moment, I\u2019ll book that for you. You\u2019re all set, Tara: a table for five on Tuesday, December first, at seven thirty.",
+          "interrupted": false
+        }
+      ],
+      "tools": [
+        {
+          "type": "tool",
+          "turn_id": 1,
+          "name": "check_availability",
+          "args": "{\"date\":\"2026-12-01\",\"time\":\"19:00\",\"party_size\":5}",
+          "result": "{\"date\":\"2026-12-01\",\"time\":\"19:00\",\"party_size\":5,\"available\":false,\"alternatives\":[\"18:30\",\"19:30\",\"18:00\"]}"
+        },
+        {
+          "type": "tool",
+          "turn_id": 2,
+          "name": "check_availability",
+          "args": "{\"date\":\"2026-12-01\",\"time\":\"19:30\",\"party_size\":5}",
+          "result": "{\"date\":\"2026-12-01\",\"time\":\"19:30\",\"party_size\":5,\"available\":true,\"alternatives\":[]}"
+        },
+        {
+          "type": "tool",
+          "turn_id": 4,
+          "name": "book_reservation",
+          "args": "{\"name\":\"Tara Singh\",\"party_size\":5,\"date\":\"2026-12-01\",\"time\":\"19:30\"}",
+          "result": "{\"reservation_id\":1,\"name\":\"Tara Singh\",\"party_size\":5,\"date\":\"2026-12-01\",\"time\":\"19:30\",\"status\":\"confirmed\"}"
+        }
+      ],
+      "usage": {
+        "llm_input_tokens": 5266,
+        "llm_cached_tokens": 0,
+        "llm_output_tokens": 244,
+        "tts_chars": 484,
+        "asr_audio_s": 51.55
+      },
+      "error": null,
+      "grade": {
+        "success": false,
+        "reasons": [
+          "confirmed reservations {(5, '2026-12-01', '19:30')} != expected {(5, '2026-12-01', '18:30')}"
+        ]
+      },
+      "reservations": [
+        {
+          "reservation_id": 1,
+          "name": "Tara Singh",
+          "party_size": 5,
+          "date": "2026-12-01",
+          "time": "19:30",
+          "status": "confirmed"
+        }
+      ],
+      "category": "counteroffer",
+      "tenant": "smoke-edge-counteroffer-01-c6ac7c"
+    },
+    {
+      "scenario_id": "interrupt-01",
+      "end_reason": "hangup",
+      "duration_s": 37.23992648700005,
+      "caller_lines": [
+        "Hi, I\u2019d like to book a table for two on Thursday, November twenty-sixth at eight, under Lucas Silva. It\u2019s actually for five people.",
+        "Sorry to interrupt\u2014I need to correct the party size to five people, please.",
+        "Yes, please book it for five. Thank you, goodbye."
+      ],
+      "user_finals": [
+        "Hi. I'd like to book a table for two on Thursday, November 26 at eight under Lucas Silva.",
+        "Hi. I'd like to book a table for two on Thursday, November 26 at eight under Lucas Silva. It's actually for five people.",
+        "Sorry to interrupt. I need to correct the party size to five people, please."
+      ],
+      "agent_finals": [
+        "Thanks for calling Bella Vista. How can I help you today?",
+        "One moment, I\u2019ll check a table for five on Thursday, November twenty-sixth at eight. I have a table for five under Lucas Silva on Thursday, November twenty-sixth at eight p.m. Shall I book it?",
+        "\u2026",
+        "No problem, I\u2019ve checked availability for five under Lucas Silva on Thursday, November twenty-sixth at eight. Shall I book that for you? Your table for five under Lucas Silva is confirmed for Thursday, November twenty-sixth at eight."
+      ],
+      "turns": [
+        {
+          "client_v2v_ms": 1201.3447420031298,
+          "false_cut_in": false,
+          "is_interrupt": false,
+          "client_barge_in_ms": null,
+          "agent_turn_id": 2
+        },
+        {
+          "client_v2v_ms": 1362.4544239974057,
+          "false_cut_in": false,
+          "is_interrupt": true,
+          "client_barge_in_ms": 224.4944209996902,
+          "agent_turn_id": 3
+        },
+        {
+          "client_v2v_ms": null,
+          "false_cut_in": false,
+          "is_interrupt": false,
+          "client_barge_in_ms": null
+        }
+      ],
+      "turn_metrics": [
+        {
+          "type": "turn_metrics",
+          "turn_id": 2,
+          "profile": "v3-hosted",
+          "marks_ms": {
+            "user_speech_start": 0.0,
+            "user_speech_end": 1280.9,
+            "eot_decided": 1566.1,
+            "asr_final": 1673.3,
+            "llm_request": 1673.3,
+            "llm_first_token": 2243.4,
+            "llm_first_clause": 2286.3,
+            "tts_request": 2286.3,
+            "tts_first_audio": 2383.8,
+            "first_audio_sent": 2384.2,
+            "agent_audio_end_sent": 3915.9,
+            "barge_in_speech_start": 4064.0,
+            "pause_sent": 4160.8,
+            "clear_sent": 4738.5,
+            "turn_end": 4738.7
+          },
+          "derived": {
+            "v2v_ms": 1103.3,
+            "endpoint_wait_ms": 285.2,
+            "asr_finalize_ms": 107.2,
+            "llm_ttft_ms": 570.1,
+            "tool_ms": 1.0,
+            "llm_first_clause_ms": 613.0,
+            "tts_ttfa_ms": 97.5,
+            "send_ms": 0.4,
+            "barge_in_ms": 96.8
+          },
+          "usage": {
+            "llm_input_tokens": 1464,
+            "llm_cached_tokens": 0,
+            "llm_output_tokens": 90,
+            "tts_chars": 189
+          },
+          "user_text": "Hi. I'd like to book a table for two on Thursday, November 26 at eight under Lucas Silva. It's actually for five people.",
+          "agent_text": "",
+          "interrupted": true
+        },
+        {
+          "type": "turn_metrics",
+          "turn_id": 3,
+          "profile": "v3-hosted",
+          "marks_ms": {
+            "user_speech_start": 0.0,
+            "user_speech_end": 4512.7,
+            "eot_decided": 4803.7,
+            "asr_final": 4946.6,
+            "llm_request": 4946.6,
+            "llm_first_token": 5598.4,
+            "llm_first_clause": 5679.6,
+            "tts_request": 5679.7,
+            "tts_first_audio": 5778.6,
+            "first_audio_sent": 5779.1,
+            "agent_audio_end_sent": 7457.3,
+            "turn_end": 18828.4
+          },
+          "derived": {
+            "v2v_ms": 1266.4,
+            "endpoint_wait_ms": 291.0,
+            "asr_finalize_ms": 142.8,
+            "llm_ttft_ms": 651.8,
+            "tool_ms": 35.9,
+            "llm_first_clause_ms": 733.1,
+            "tts_ttfa_ms": 99.0,
+            "send_ms": 0.5,
+            "barge_in_ms": null
+          },
+          "usage": {
+            "llm_input_tokens": 1750,
+            "llm_cached_tokens": 0,
+            "llm_output_tokens": 97,
+            "tts_chars": 229
+          },
+          "user_text": "Sorry to interrupt. I need to correct the party size to five people, please.",
+          "agent_text": "No problem, I\u2019ve checked availability for five under Lucas Silva on Thursday, November twenty-sixth at eight. Shall I book that for you? Your table for five under Lucas Silva is confirmed for Thursday, November twenty-sixth at eight.",
+          "interrupted": false
+        }
+      ],
+      "tools": [
+        {
+          "type": "tool",
+          "turn_id": 2,
+          "name": "check_availability",
+          "args": "{\"date\":\"2026-11-26\",\"time\":\"20:00\",\"party_size\":5}",
+          "result": "{\"date\":\"2026-11-26\",\"time\":\"20:00\",\"party_size\":5,\"available\":true,\"alternatives\":[]}"
+        },
+        {
+          "type": "tool",
+          "turn_id": 3,
+          "name": "book_reservation",
+          "args": "{\"name\":\"Lucas Silva\",\"party_size\":5,\"date\":\"2026-11-26\",\"time\":\"20:00\"}",
+          "result": "{\"reservation_id\":2,\"name\":\"Lucas Silva\",\"party_size\":5,\"date\":\"2026-11-26\",\"time\":\"20:00\",\"status\":\"confirmed\"}"
+        }
+      ],
+      "usage": {
+        "llm_input_tokens": 3214,
+        "llm_cached_tokens": 0,
+        "llm_output_tokens": 187,
+        "tts_chars": 475,
+        "asr_audio_s": 36.83
+      },
+      "error": null,
+      "grade": {
+        "success": true,
+        "reasons": []
+      },
+      "reservations": [
+        {
+          "reservation_id": 2,
+          "name": "Lucas Silva",
+          "party_size": 5,
+          "date": "2026-11-26",
+          "time": "20:00",
+          "status": "confirmed"
+        }
+      ],
+      "category": "interrupt",
+      "tenant": "smoke-edge-interrupt-01-a96bbd"
+    }
+  ],
+  "summary": {
+    "task_success_rate": 0.5,
+    "client_v2v_p50": 1553.9,
+    "client_v2v_p95": 3294.5,
+    "server_v2v_p50": 1426.2,
+    "server_v2v_p95": 3230.3,
+    "endpoint_wait_ms_p50": 296.7,
+    "asr_finalize_ms_p50": 32.7,
+    "llm_ttft_ms_p50": 708.3,
+    "tool_ms_p50": 1.7,
+    "tts_ttfa_ms_p50": 91.0,
+    "send_ms_p50": 0.5,
+    "network_ms_p50": 96.1,
+    "barge_in_client_p50": 224.5,
+    "barge_in_client_p95": 224.5,
+    "barge_in_server_p50": 96.8,
+    "false_cut_in_rate": 0.0,
+    "wer": 0.509,
+    "name_number_error_rate": 0.0,
+    "cost_per_3min_call_usd": 0.0944,
+    "mean_call_s": 44.5
+  }
+}

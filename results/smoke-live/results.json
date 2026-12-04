@@ -1,0 +1,129 @@
+{
+  "label": "smoke-live",
+  "profile": "v3-hosted",
+  "overrides": {},
+  "git_sha": "80ae129",
+  "started_at": "2026-12-03T18:07:55",
+  "scenarios": [
+    {
+      "scenario_id": "simple-01",
+      "end_reason": "hangup",
+      "duration_s": 29.416065881996474,
+      "caller_lines": [
+        "Hi, I\u2019d like to book a table for five on Thursday, December third at eight PM, under Mateo Fernandez.",
+        "Yes, please book it. Thank you!"
+      ],
+      "user_finals": [
+        "Hi. I'd like to book a table for five on Thursday, December 3 at 8PM under Mateo Fernandez."
+      ],
+      "agent_finals": [
+        "Thanks for calling Bella Vista. How can I help you today?",
+        "One moment while I check availability for five on Thursday, December third at eight p.m. I have a table available for Mateo Fernandez, five people, Thursday, December third at eight p.m. Shall I book it?"
+      ],
+      "turns": [
+        {
+          "client_v2v_ms": 3385.935269998299,
+          "false_cut_in": false,
+          "is_interrupt": false,
+          "client_barge_in_ms": null,
+          "agent_turn_id": 1
+        },
+        {
+          "client_v2v_ms": null,
+          "false_cut_in": false,
+          "is_interrupt": false,
+          "client_barge_in_ms": null
+        }
+      ],
+      "turn_metrics": [
+        {
+          "type": "turn_metrics",
+          "turn_id": 1,
+          "profile": "v3-hosted",
+          "marks_ms": {
+            "user_speech_start": 0.0,
+            "user_speech_end": 6753.6,
+            "eot_decided": 8049.6,
+            "asr_final": 8164.9,
+            "llm_request": 8164.9,
+            "llm_first_token": 9922.7,
+            "llm_first_clause": 9984.8,
+            "tts_request": 9984.8,
+            "tts_first_audio": 10073.7,
+            "first_audio_sent": 10074.1,
+            "agent_audio_end_sent": 11411.3,
+            "turn_end": 22474.7
+          },
+          "derived": {
+            "v2v_ms": 3320.5,
+            "endpoint_wait_ms": 1296.0,
+            "asr_finalize_ms": 115.2,
+            "llm_ttft_ms": 1757.8,
+            "tool_ms": 1.4,
+            "llm_first_clause_ms": 1820.0,
+            "tts_ttfa_ms": 88.8,
+            "send_ms": 0.4,
+            "barge_in_ms": null
+          },
+          "usage": {
+            "llm_input_tokens": 1454,
+            "llm_cached_tokens": 0,
+            "llm_output_tokens": 88,
+            "tts_chars": 200
+          },
+          "user_text": "Hi. I'd like to book a table for five on Thursday, December 3 at 8PM under Mateo Fernandez.",
+          "agent_text": "One moment while I check availability for five on Thursday, December third at eight p.m. I have a table available for Mateo Fernandez, five people, Thursday, December third at eight p.m. Shall I book it?",
+          "interrupted": false
+        }
+      ],
+      "tools": [
+        {
+          "type": "tool",
+          "turn_id": 1,
+          "name": "check_availability",
+          "args": "{\"date\":\"2026-12-03\",\"time\":\"20:00\",\"party_size\":5}",
+          "result": "{\"date\":\"2026-12-03\",\"time\":\"20:00\",\"party_size\":5,\"available\":true,\"alternatives\":[]}"
+        }
+      ],
+      "usage": {
+        "llm_input_tokens": 1454,
+        "llm_cached_tokens": 0,
+        "llm_output_tokens": 88,
+        "tts_chars": 257,
+        "asr_audio_s": 28.83
+      },
+      "error": null,
+      "grade": {
+        "success": false,
+        "reasons": [
+          "confirmed reservations set() != expected {(5, '2026-12-03', '20:00')}"
+        ]
+      },
+      "reservations": [],
+      "category": "simple",
+      "tenant": "smoke-live-simple-01-8ba2ab"
+    }
+  ],
+  "summary": {
+    "task_success_rate": 0.0,
+    "client_v2v_p50": 3385.9,
+    "client_v2v_p95": 3385.9,
+    "server_v2v_p50": 3320.5,
+    "server_v2v_p95": 3320.5,
+    "endpoint_wait_ms_p50": 1296.0,
+    "asr_finalize_ms_p50": 115.2,
+    "llm_ttft_ms_p50": 1757.8,
+    "tool_ms_p50": 1.4,
+    "tts_ttfa_ms_p50": 88.8,
+    "send_ms_p50": 0.4,
+    "network_ms_p50": 65.4,
+    "barge_in_client_p50": null,
+    "barge_in_client_p95": null,
+    "barge_in_server_p50": null,
+    "false_cut_in_rate": 0.0,
+    "wer": 0.36,
+    "name_number_error_rate": 0.0,
+    "cost_per_3min_call_usd": 0.0769,
+    "mean_call_s": 29.4
+  }
+}
